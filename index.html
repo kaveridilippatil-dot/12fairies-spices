@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 Fairies Spice Shop</title>
+<meta name="claude:search" content="Online spice shop for 12 Fairies, a homemade Indian spice brand from Surat: garam masala, turmeric, red chilli, coriander and spice bundles. Shoppers browse a catalog with filters, open product pages, add pouches to a cart and check out with delivery details. Bright yellow storefront with real product pouches, category tiles, a delivery map and skeleton loading screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful Indian spice shop, simple and trustworthy
+   IDEA: the 12 Fairies Figma storefront: a sunny shop shelf of real kraft pouches
+   PICTURE: her own pouches, cut out and tilted, on a yellow and off-white stage
+   COLOUR and TYPE: sun yellow #ffda15, chilli red #e65443, ink #242424, off-white #f8f8f8; Montserrat
+   LAYOUT: header, hero slider, popular picks, categories, catalog, delivery map, footer; plus shop, product, cart, checkout pages */
+:root{color-scheme:light;--y:#ffda15;--r:#e65443;--rd:#b9483b;--ink:#242424;--soft:#4e4e4e;--bg:#f8f8f8;--line:#eab2a8;--line2:#e9d0ca;--gold:#c78622;--leaf:#6e9a4c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.ico{width:24px;height:24px;fill:currentColor;flex:none}
+.ttl{text-align:center;font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.25;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.sk{background:linear-gradient(90deg,#ececec 0%,#f7f7f7 40%,#ececec 80%) 0 0/300% 100%;animation:sh 1.2s linear infinite;border-radius:12px}
+@keyframes sh{to{background-position:-300% 0}}
+.pk{filter:drop-shadow(4px 7px 9px rgba(81,53,25,.26))}
+img.ld{opacity:0;transition:opacity .35s}img.ld.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:30;background:var(--y);transition:box-shadow .2s}
+.hd.lift{box-shadow:0 6px 18px rgba(80,60,0,.12)}
+body.home .hd:not(.lift){background:transparent}
+.hd .wrap{display:flex;align-items:center;gap:clamp(18px,4vw,56px);height:70px;max-width:1040px}
+.mb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;margin-left:-10px}
+.nav{display:flex;gap:clamp(20px,3.5vw,42px);font-size:13px;font-weight:500;letter-spacing:.02em}
+.nav a{padding:12px 0;border-bottom:2px solid transparent}.nav a.on{border-color:var(--ink)}
+.hr{margin-left:auto;display:flex;gap:clamp(12px,3vw,40px);align-items:center}
+.pill{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;background:rgba(255,255,255,.62);border:1px dashed #746d58;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap}
+.cartb{position:relative;width:54px;justify-content:center;padding:0}
+.cartb b:empty,.cartb b[data-z]{display:none}.cartb b{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--r);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:760px){.nav,.hd .ph{display:none}}
+.drw{position:fixed;inset:0;z-index:50;display:none}.drw.on{display:block}
+.drw .sc{position:absolute;inset:0;background:rgba(20,20,20,.45)}
+.drw nav{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:#fff;padding:18px 16px 20px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;box-shadow:8px 0 30px rgba(0,0,0,.18)}
+.drw.on nav{animation:drwIn .25s ease-out}.drw.on .sc{animation:drwFade .25s}@keyframes drwIn{from{transform:translateX(-100%)}to{transform:none}}@keyframes drwFade{from{opacity:0}}
+.how2{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}.how2 h3{font-size:16px;margin-bottom:8px}.how2 ol{padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}.how2 p{margin-top:10px;font-size:14px;font-weight:600;color:#2e7d32}
+.frh{margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--y);font-size:13px}
+.drw .dh{display:flex;align-items:center;gap:12px;padding:0 4px 14px;margin-bottom:8px;border-bottom:1px solid var(--line)}.drw .dh img{width:56px;height:56px;margin:0}.drw .dh b{display:block;font-size:17px}.drw .dh small{color:var(--soft);font-size:12px}.drw .dx{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.drw nav a{display:flex;align-items:center;gap:12px}.drw nav a svg{width:20px;height:20px;fill:var(--rd);flex:none}.drw nav a.on{background:var(--y)}
+.drw .dsub{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--soft);padding:16px 10px 6px}.drw nav a.pi{padding:8px 10px;font-weight:500;font-size:14px}.drw nav a.pi img{width:38px;height:38px;margin:0;border-radius:8px;object-fit:cover;aspect-ratio:1;flex:none;background:#fff}.drw nav a.pi span{margin-left:auto;font-weight:700;font-size:13px}
+.drw .dft{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.drw .dft a{font-size:14px;padding:10px}
+.drw nav a{padding:14px 10px;border-radius:10px;font-weight:600;font-size:15px}.drw nav a:hover{background:var(--bg)}
+
+</style>
+<header class="hd" id="hd"><div class="wrap">
+  <button class="mb" id="menuBtn" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button>
+  <nav class="nav" aria-label="Main"><a href="#shop" data-nav="shop">SHOP</a><a href="#delivery" data-nav="delivery">DELIVERY</a><a href="#contact" data-nav="contact">CONTACT</a></nav>
+  <div class="hr">
+    <span class="pill ph">+91 95102 05584</span>
+    <a class="pill cartb" href="#cart" aria-label="Open cart"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75L7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/></svg><b id="count">0</b></a>
+  </div>
+</div></header>
+<div class="drw" id="drw"><div class="sc" data-close></div><nav aria-label="Menu" id="drwNav"></nav></div>
+
+<style>
+.hero{position:relative;background:var(--y);overflow:hidden;margin-top:-70px;padding-top:70px}
+.hero .in{position:relative;max-width:1200px;margin:0 auto;min-height:clamp(560px,62vw,680px)}
+.hero .curve{position:absolute;left:49%;top:-255px;width:790px;height:768px;border-radius:50%;background:#f8f8f8}
+.hero .txt{position:absolute;left:max(20px,8.3%);top:clamp(130px,14vw,165px);width:470px;z-index:2}
+.tags{display:flex;gap:30px;font-size:12px;font-weight:500}
+.tags a:hover{text-decoration:underline}
+.hl{font-size:clamp(34px,3.6vw,43px);line-height:1.16;font-weight:400;margin:28px 0 30px}
+.hl b{font-weight:700}.hl em{font-style:normal;font-weight:700;color:var(--r)}
+.hp{display:inline-block;font-size:14px;font-weight:600;margin:-12px 0 26px;padding:8px 14px;background:rgba(255,255,255,.7);border-radius:12px}
+.cta{display:inline-flex;align-items:center;gap:36px;height:56px;padding:0 24px;background:#fff;border-radius:17px;box-shadow:0 5px 8px rgba(75,57,2,.25);font-size:13px;font-weight:600;border:0}
+.stage{position:absolute;left:43%;top:0;width:57%;height:100%}
+.stage .grp{position:absolute;left:45%;top:160px;width:430px;height:370px;transform:translateX(-50%)}
+.grp img{position:absolute;bottom:0;transition:opacity .35s}
+.grp .b1{left:0;height:74%;transform:rotate(-7deg);transform-origin:bottom center;filter:drop-shadow(6px 10px 12px rgba(83,48,21,.25))}
+.grp .b2{right:0;height:74%;transform:rotate(7deg);transform-origin:bottom center;filter:drop-shadow(6px 10px 12px rgba(83,48,21,.25))}
+.grp .fr{left:50%;height:100%;transform:translateX(-50%);z-index:2;filter:drop-shadow(10px 18px 20px rgba(83,48,21,.3))}
+.grp.ph img.tp{left:50%;bottom:0;width:112%;max-width:none;transform:translateX(-50%);border-radius:20px;z-index:2;box-shadow:0 18px 34px rgba(83,48,21,.28)}
+.grp.ph.t img.tp{width:auto;height:112%}
+@media(max-width:800px){.grp.ph img.tp{width:100%}.grp.ph.t img.tp{width:auto;height:100%}}
+.grp::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-22px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(83,48,21,.3),transparent);z-index:0}
+.stage .leaf{position:absolute;left:8%;top:100px;width:62px;transform:rotate(12deg);fill:var(--leaf)}
+.dots{position:absolute;right:max(14px,8.5%);top:316px;display:flex;flex-direction:column;gap:22px;z-index:3}
+.dots button{width:14px;height:14px;padding:0;border-radius:50%;border:1.5px solid var(--r);background:transparent}
+.dots button[aria-current=true]{background:var(--r)}
+.hgh{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;align-items:center;gap:22px;z-index:2;font-size:12px;font-weight:600;line-height:14px}
+.hgh div{display:flex;align-items:center;gap:10px}.hgh svg{width:36px;height:36px}
+.hgh hr{width:30px;border:0;border-top:1px solid var(--gold);margin:0}
+.fade{opacity:0}
+@media(max-width:1000px){
+ .hero .in{min-height:0;padding-bottom:76px}
+ .hero .curve{left:auto;right:-260px;top:auto;bottom:90px;width:620px;height:620px}
+ .hero .txt{position:relative;left:auto;top:auto;width:auto;padding:46px 20px 0;max-width:620px;margin:0 auto;text-align:center}
+ .tags{justify-content:center}
+ .stage{position:relative;left:auto;width:100%;height:470px;max-width:620px;margin:10px auto 0}
+ .stage .grp{left:50%;top:30px;width:min(430px,82vw);height:min(370px,72vw)}
+ .stage .leaf{left:6%;top:10px;width:48px}
+ .dots{flex-direction:row;position:relative;right:auto;top:auto;justify-content:center;margin:6px 0 18px}
+ .hgh{position:relative;bottom:auto;flex-wrap:wrap;padding:0 16px;gap:14px 18px}
+}
+@media(max-width:560px){.stage{height:calc(72vw + 70px)}.hgh hr{display:none}.hl{margin:20px 0 24px}}
+</style>
+
+<style>
+.sec{padding:clamp(48px,6vw,80px) 0}
+.pop{position:relative;padding-top:80px}
+.seal{position:absolute;left:-15px;top:-122px;width:173px;height:173px;border-radius:50%;background:#242424;display:grid;place-items:center;z-index:4}
+.seal img{width:139px;height:139px;border-radius:50%;object-fit:cover;border:6px solid #fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,201px);gap:39px;justify-content:center;margin-top:34px}
+.pc{position:relative;height:248px;background:#fff;border:1px solid var(--line);border-radius:27px;box-shadow:0 8px 13px rgba(188,113,104,.13);padding:14px;display:flex;flex-direction:column;transition:transform .2s}
+.pc:hover{transform:translateY(-4px)}
+.pc .vis{position:relative;height:150px;display:block}
+.pc .lf{position:absolute;right:4px;top:4px;width:15px;height:15px;fill:var(--leaf)}
+.pc h3{font-size:13px;font-weight:600;margin-top:auto}
+.pc .row{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.pc .row b{font-size:15px}
+.add{display:inline-flex;align-items:center;gap:12px;height:28px;padding:0 18px 0 12px;background:var(--r);color:#fff;border:0;border-radius:12px;font-size:11px;font-weight:700}
+.add svg{width:13px;height:13px;fill:#fff}
+.shot{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding-bottom:6%;container-type:size}
+.shot img{position:relative;width:auto;flex:none}
+.shot.n1 img{height:92cqh;max-width:none}
+.shot.n2 img{height:min(84cqh,74cqw)}.shot.n2 img+img{margin-left:max(-18cqh,-16cqw)}
+.cc .vis:has(img[src*="photo"]){height:250px;margin-top:10px}.pc .vis:has(img[src*="photo"]){height:200px}
+.shot.n1 img[src*="photo"]{height:100cqh}.shot:has(img[src*="photo"]){padding-bottom:0;align-items:center}
+.shot.n2:has(img[src*="photo"]) img{height:min(96cqh,66cqw)}.shot.n2:has(img[src*="photo"]) img+img{margin-left:3cqw}
+.shot.n3 img{height:min(72cqh,46cqw)}.shot.n3 img.fr{height:min(86cqh,56cqw);z-index:2}.shot.n3 img+img{margin-left:max(-18cqh,-13cqw)}
+.vis::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.22),transparent);z-index:0}
+.shot img{z-index:1}.shot img.fr{z-index:2}
+.shot.cov{align-items:center;padding-bottom:0}.shot.cov img{height:auto;max-height:100cqh;max-width:100cqw;border-radius:12px;object-fit:contain}
+.pk{filter:drop-shadow(0 6px 8px rgba(81,53,25,.18))}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,201px));gap:22px}.seal{position:relative;left:auto;top:auto;margin:-55px auto 18px;width:110px;height:110px}.seal img{width:88px;height:88px}.pop{padding-top:0}}
+@media(max-width:470px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc{height:236px;border-radius:20px;padding:12px}.pc .row{flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}.pc h3{font-size:12px}}
+</style>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(7,122px);gap:18px;justify-content:center;margin-top:32px}
+.cat{height:118px;background:#fff;border:1px solid var(--line2);border-radius:22px;box-shadow:0 7px 10px rgba(127,89,76,.1);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;gap:14px;font-size:10px;font-weight:600;letter-spacing:.02em}
+.cat svg{width:50px;height:50px}
+.cat img{height:62px;width:auto}
+.cat[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+.cat[aria-pressed=true] svg{fill:var(--y)!important}
+.carr{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:32px}
+.carr .ar{width:30px;height:30px;border-radius:50%;border:1.3px solid var(--r);background:none;display:grid;place-items:center}
+.carr .ar svg{width:18px;height:18px;fill:var(--r)}
+.carr i{width:9px;height:9px;border-radius:50%;border:1.3px solid var(--r)}.carr i.on{background:var(--r)}
+@media(max-width:1000px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;padding:6px 20px 14px;margin:24px -20px 0;scrollbar-width:none}.cat{flex:0 0 122px;scroll-snap-align:start}}
+</style>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:26px 0 30px}
+.flt button{height:38px;padding:0 30px;border-radius:15px;border:1px solid #dba29a;background:var(--bg);font-size:12px;font-weight:600}
+.flt button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 29px}
+.cc{position:relative;background:#fff;border:1px solid #e4e2e1;border-radius:21px;padding:16px;display:flex;flex-direction:column;min-height:347px;transition:border-color .2s,box-shadow .2s}
+.cc:hover{border-color:#db9e95;box-shadow:0 10px 22px rgba(188,113,104,.12)}
+.cc .tp{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:#565656;position:relative;z-index:2}
+.cc .tp svg{width:18px;height:18px;fill:var(--leaf)}
+.cc .vis{position:relative;height:176px;margin:-4px 0 4px;display:block}
+.cc h3{font-size:17px;font-weight:600;line-height:1.25}
+.cc .ds{font-size:12px;color:#494949;line-height:1.3;margin:10px 0 14px;min-height:31px}
+.cc .bt{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:10px}
+.cc .bt>b{font-size:22px;white-space:nowrap}
+.cc .soon{font-size:14px;color:var(--rd);font-weight:700}
+.qa{display:flex;align-items:center;border:1px solid #eaa49b;border-radius:12px;height:31px}
+.qa button{width:26px;height:29px;border:0;background:none;font-weight:700}
+.qa span{min-width:14px;text-align:center;font-size:12px;font-weight:600}
+.qa .ca{width:34px;height:31px;margin:-1px -1px -1px 4px;border-radius:9px;background:var(--r);display:grid;place-items:center}
+.qa .ca svg{width:15px;height:15px;fill:#fff}
+.qa .ca:hover{background:#242424}
+.ask{height:31px;padding:0 14px;border-radius:12px;border:1px solid var(--r);color:var(--r);background:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center}
+.more{display:flex;align-items:center;gap:16px;margin:46px auto 0;height:43px;padding:0 28px;border:1px solid #dfa09a;border-radius:12px;background:var(--bg);font-size:13px;font-weight:600}
+.more svg{width:17px;height:17px;fill:var(--r)}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr}.flt{gap:10px}.flt button{padding:0 18px}}
+</style>
+
+<style>
+.dl{display:grid;grid-template-columns:370px minmax(0,1fr);gap:51px;margin-top:56px}
+.dl h3{font-size:15px;font-weight:700;color:var(--rd);margin-bottom:26px}
+.how{display:flex;gap:10px;margin-bottom:30px}
+.how svg{width:27px;height:27px;fill:var(--r);flex:none}
+.how b{display:block;font-size:13px;margin-bottom:6px}.how p{font-size:12px;color:var(--soft);font-weight:500;line-height:1.3}
+.map{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:580/334;background:#e9e6dd}
+.map img{width:100%;height:100%;object-fit:cover}
+.map .lbl{position:absolute;left:43.6%;top:41.9%;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e4e4e4;border-radius:8px;padding:10px 12px 10px 8px;font-size:11px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.map .lbl svg{width:21px;height:21px;fill:var(--r)}
+.map .cr{position:absolute;right:10px;bottom:6px;background:#fff;border-radius:4px;padding:3px 7px;font-size:9px;font-weight:500;color:#424242}
+.mapa{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;font-weight:700;color:var(--r)}
+.mapa svg{width:16px;height:16px;fill:var(--r)}
+.inf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.inf div{display:flex;gap:7px}.inf svg{width:25px;height:25px;fill:var(--r);flex:none}
+.inf b{display:block;font-size:10px;margin-bottom:5px}.inf p{font-size:10px;color:var(--soft);font-weight:500;line-height:1.3}
+@media(max-width:860px){.dl{grid-template-columns:1fr;gap:20px}.inf{grid-template-columns:1fr}.inf b,.inf p{font-size:12px}}
+</style>
+
+<style>
+.ft{background:#242424;color:#f0f0f0}
+.ft .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;padding-top:33px;padding-bottom:40px;align-items:start}
+.ft h4{margin:0 0 10px;font-size:12px;color:#fff}
+.ft p{font-size:13px;font-weight:500;line-height:16px}
+.ft .sl{width:130px;height:130px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;margin-top:19px}
+.ft .sl img{width:108px;height:106px;border-radius:54px;object-fit:contain}
+.ft .cc2{justify-self:end}
+.ft .ig{display:flex;align-items:center;gap:10px;margin:20px 0}.ft .ig svg{width:28px;height:28px;fill:#fff}
+.ft small{display:block;margin-top:60px;font-size:12px;color:#e1e1e1}
+.fcon{display:grid;gap:10px;margin-top:16px}
+.fcon a{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#fff}
+.fcon a:hover{color:var(--y)}
+.fcon svg{width:20px;height:20px;fill:currentColor;flex:none}
+.fcon+small{margin-top:24px}
+@media(max-width:700px){.fcon{justify-items:center}}
+@media(max-width:700px){.ft .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.ft .cc2{justify-self:center}.ft small{margin-top:16px}.ft .ig{justify-content:center}}
+</style>
+
+<style>
+.page{min-height:60vh;padding:36px 0 70px}
+.crumb{font-size:12px;font-weight:500;color:var(--soft);margin-bottom:22px}.crumb a{color:var(--r);font-weight:600}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}
+.gal{position:relative;background:#fff;border:1px solid var(--line);border-radius:27px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.gal::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--y);opacity:.9}
+.gal .vis{position:relative;width:80%;height:80%}
+img[src*="photo"]:not([src*="trio"]){border-radius:12px;object-fit:cover;aspect-ratio:3/4}
+.gph img#gphMain{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:27px;border:1px solid var(--line);background:#fff}
+.gth{display:flex;gap:10px;margin-top:12px}.gth button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;width:76px;aspect-ratio:3/4;background:#fff;cursor:pointer}.gth button[aria-pressed=true]{border-color:var(--rd)}.gth img{width:100%;height:100%;object-fit:cover;display:block}
+.pinfo .lb{font-size:12px;font-weight:600;color:var(--rd);text-transform:uppercase;letter-spacing:.04em}
+.pinfo h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:8px 0 4px}
+.pinfo .hi{color:var(--soft);font-weight:500}
+.pinfo .pr{display:flex;align-items:baseline;gap:12px;margin:18px 0}.pinfo .pr b{font-size:30px}.pinfo .pr span{font-size:13px;font-weight:600;border:1px solid var(--line2);border-radius:20px;padding:3px 10px;background:#fff}
+.pinfo p.d{color:#494949;line-height:1.6}
+.buy{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.qb{display:flex;align-items:center;border:1px solid #eaa49b;border-radius:14px;height:50px;background:#fff}
+.qb button{width:44px;height:48px;border:0;background:none;font-size:20px;font-weight:700}.qb span{min-width:26px;text-align:center;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border:0;border-radius:14px;background:var(--r);color:#fff;font-size:13px;font-weight:700;letter-spacing:.03em}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.dk{background:#242424}.btn.wh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.facts{display:grid;gap:12px;background:#fff;border:1px solid #e4e2e1;border-radius:18px;padding:18px}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px}.facts dt{font-weight:700}.facts dd{margin:0;color:#494949}
+.rel{margin-top:60px}
+@media(max-width:800px){.pd{grid-template-columns:1fr}}
+</style>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
+.box{background:#fff;border:1px solid #e4e2e1;border-radius:21px;padding:20px}
+.li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eee}
+.li:last-child{border-bottom:0}
+.li .th{height:86px;position:relative;background:var(--bg);border-radius:14px}
+.li .th img{position:absolute;height:84%;left:50%;top:8%;transform:translateX(-50%)}
+.li h3{font-size:15px;font-weight:600}.li small{color:var(--soft);font-weight:500}
+.li .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.li .rm{border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;display:flex;gap:4px;align-items:center;padding:6px}
+.li .rm svg{width:16px;height:16px;fill:currentColor}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.sum .tt{border-top:1px solid #eee;margin-top:8px;padding-top:12px;font-size:18px;font-weight:700}
+.note{font-size:12px;color:#5a4a00;background:#fff5bf;border-radius:10px;padding:10px 12px;margin:14px 0}
+.emp{text-align:center;padding:50px 20px}.emp img{width:120px;margin:0 auto 18px;opacity:.9}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fm .full{grid-column:1/-1}
+.fm label{font-size:12px;font-weight:700;display:block}
+.fm input,.fm textarea,.fm select{width:100%;margin-top:6px;border:1px solid #ddd;border-radius:12px;padding:12px 14px;font:16px Montserrat,sans-serif;background:#fff}
+.fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--r);outline:none;box-shadow:0 0 0 3px rgba(230,84,67,.15)}
+.fm .er{color:var(--r);font-size:11px;font-weight:600;min-height:14px;display:block;margin-top:3px}
+.opt{display:grid;gap:10px}
+.opt label{display:flex;gap:12px;align-items:flex-start;border:1px solid #e4e2e1;border-radius:14px;padding:14px;cursor:pointer;font-weight:500;font-size:13px}
+.opt label:has(input:checked){border-color:var(--r);background:#fff6f5}
+.opt input{accent-color:var(--r);width:18px;height:18px;margin:2px 0 0}
+.opt b{display:block;font-size:14px}
+.stp{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:20px;flex-wrap:wrap}
+.stp span{display:flex;align-items:center;gap:8px}.stp i{width:24px;height:24px;border-radius:50%;background:#e4e2e1;display:grid;place-items:center;font-style:normal;font-size:12px}
+.stp .on i{background:var(--r);color:#fff}.stp .on{color:var(--ink)}
+.done{text-align:center;max-width:620px;margin:0 auto}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:0 auto 18px}.done .ok svg{width:46px;height:46px;fill:var(--ink)}
+.oid{display:inline-block;margin:10px 0 20px;padding:6px 14px;background:#fff;border:1px dashed var(--line);border-radius:10px;font-weight:700}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+@media(max-width:520px){.fm{grid-template-columns:1fr}.li{grid-template-columns:64px minmax(0,1fr)}.li .rt{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#242424;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;z-index:60;transition:transform .3s;display:flex;gap:14px;align-items:center;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}.toast a{color:var(--y)}
+</style>
+
+<main id="app" aria-live="polite"></main>
+
+<footer class="ft" id="contact-foot"><div class="wrap">
+  <div><h4>ADDRESS</h4><p>Ritu Enterprise<br>Plot 94, Mahaprabhu Nagar 2,<br>Limbayat Road, Near Sanjay Nagar Circle,<br>Surat 395012</p>
+  <div class="fcon">
+    <a href="https://www.instagram.com/12fairies_spices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>Instagram: @12fairies_spices</a>
+    <a href="mailto:hello.12fairies@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/></svg>Gmail: hello.12fairies@gmail.com</a>
+    <a href="https://wa.me/919510205584"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>WhatsApp: +91 95102 05584</a>
+  </div>
+  <small>© 12 Fairies</small></div>
+  <div class="sl"><img src="img/seal.webp" alt="12 Fairies seal"></div>
+  <div class="cc2"><h4>CUSTOMER CARE</h4><p>+91 95102 05584</p>
+    <a class="ig" href="https://www.instagram.com/12fairies_spices/"><svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg><span style="font-size:12px">@12fairies_spices</span></a>
+    <p style="font-size:12px;color:#eaeaea">Made in India</p></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PAY_LINK='';/* Razorpay payment link goes here */
+const WA='919510205584';
+const I={
+ cart:'M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75L7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z',
+ leaf:'M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z',
+ pot:'M3 10H21V12.5H19.5V18.5A2.5 2.5 0 0 1 17 21H7A2.5 2.5 0 0 1 4.5 18.5V12.5H3ZM8.2 2.5C7 3.6 9.2 4.6 8 6.2L9.3 7C10.9 5 8.8 3.9 9.6 3.1ZM12.2 2.5C11 3.6 13.2 4.6 12 6.2L13.3 7C14.9 5 12.8 3.9 13.6 3.1ZM16.2 2.5C15 3.6 17.2 4.6 16 6.2L17.3 7C18.9 5 16.8 3.9 17.6 3.1Z',
+ truck:'M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L21.46,12H17V9.5M6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5M20,8H17V4H3C1.89,4 1,4.89 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8Z',
+ box:'M12 2L21 7V17L12 22L3 17V7ZM12 4.3L6.1 7.6L12 10.9L17.9 7.6ZM5 9.3V15.8L11 19.2V12.6ZM19 9.3L13 12.6V19.2L19 15.8Z',
+ bag:'M12,13A5,5 0 0,1 7,8H9A3,3 0 0,0 12,11A3,3 0 0,0 15,8H17A5,5 0 0,1 12,13M12,3A3,3 0 0,1 15,6H9A3,3 0 0,1 12,3M19,6H17A5,5 0 0,0 12,1A5,5 0 0,0 7,6H5C3.89,6 3,6.89 3,8V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V8C21,6.89 20.1,6 19,6Z',
+ laptop:'M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z',
+ phone:'M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z',
+ check:'M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z',
+ clock:'M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z',
+ card:'M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z',
+ pin:'M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z',
+ left:'M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z',right:'M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z',down:'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z',
+ del:'M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z',ext:'M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z'
+};
+const ic=(n,c='',s='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"${s?` style="${s}"`:''}><path d="${I[n]}"/></svg>`;
+const IMG={garam:'img/gm-photo-white.jpg',haldi:'img/haldi-photo.jpg',chilli:'img/chilli-photo.jpg',dhaniya:'img/dhaniya-photo.jpg',chai:'img/p-chai.webp',chaas:'img/chaas-photo.jpg',chaasj:'img/chaas-jeera-photo.jpg',fruitmix:'img/fruit-mix-photo2.jpg'};
+const P=[
+ {id:'garam',name:'Garam Masala',hi:'गरम मसाला',type:'Spice blend',kind:'blend',wt:'200 g',price:260,packs:['garam'],photos:['img/gm-photo-front.jpg','img/gm-photo-white.jpg','img/gm-photo-back.jpg'],pop:1,veg:1,desc:'Our royal blend: 19 whole spices with makhana, magaj and charoli. Warming for dals, curries, biryani and sabzi.',ing:'19 whole spices including laung, dalchini, elaichi, jaiphal, javitri and shahi jeera, with makhana, magaj and charoli',use:'Sabzi, biryani, pulao, paneer, curries',life:'12 months'},
+ {id:'haldi',name:'Turmeric Powder',hi:'हल्दी पाउडर',type:'Ground spice',kind:'ground',wt:'200 g',price:169,packs:['haldi'],photos:['img/haldi-photo.jpg'],pop:2,veg:1,desc:'Earthy turmeric from whole roots, ground fresh. Golden colour that comes only from the root.',ing:'Whole turmeric roots only',use:'Dal, tadka, rice, haldi doodh'},
+ {id:'chilli',name:'Red Chilli Powder',hi:'लाल मिर्च पाउडर',type:'Ground spice',kind:'ground',wt:'400 g',price:281,packs:['chilli'],photos:['img/chilli-photo.jpg'],pop:3,veg:1,desc:'Whole red chillies, cleaned and dried at home, then ground in small lots. No added colour.',ing:'Whole red chillies only',use:'Dal tadka, sabzi, curries, chutney',life:'12 months'},
+ {id:'dhaniya',name:'Coriander Powder',hi:'धनिया पाउडर',type:'Ground spice',kind:'ground',wt:'200 g',price:169,packs:['dhaniya'],photos:['img/dhaniya-photo.jpg'],pop:5,veg:1,desc:'Coriander seeds cleaned by hand and chakki ground for a fresh, citrusy aroma.',ing:'Coriander seeds only',use:'Sabzi, curries, chaat, raita'},
+ {id:'duo',name:'The Pantry Duo',hi:'गरम मसाला + हल्दी',type:'2 packs',kind:'bundle',wt:'100 g + 250 g',price:309,packs:['garam','haldi'],pop:4,desc:'One garam masala and one turmeric powder for the everyday pantry.',ing:'Garam Masala 100 g, Turmeric Powder 250 g',use:'Everyday cooking'},
+ {id:'gmtwin',name:'Garam Masala 250 g',hi:'गरम मसाला',type:'Spice blend',kind:'blend',wt:'250 g',price:299,packs:['garam'],photos:['img/gm-photo-front.jpg','img/gm-photo-white.jpg','img/gm-photo-back.jpg'],pop:6,veg:1,desc:'A bigger pouch of our royal blend: 19 whole spices with makhana, magaj and charoli. Warming for dals, curries, biryani and sabzi.',ing:'19 whole spices including laung, dalchini, elaichi, jaiphal, javitri and shahi jeera, with makhana, magaj and charoli',use:'Sabzi, biryani, pulao, paneer, curries',life:'12 months'},
+ {id:'pack3',name:'Pack of 3 Trial Pack',hi:'गरम मसाला + हल्दी + लाल मिर्च',type:'3 packs',kind:'bundle',wt:'50 g + 60 g + 60 g',price:299,packs:['garam','haldi','chilli'],cover:'img/trio-photo.jpg',photos:['img/trio-photo.jpg'],pop:3.5,isNew:1,veg:1,desc:'Try all three: our homemade garam masala with turmeric and red chilli powder in small pouches. A good way to taste 12 Fairies for the first time.',ing:'Garam Masala 50 g, Turmeric Powder 60 g, Red Chilli Powder 60 g',use:'Trying 12 Fairies, small kitchens, gifting'},
+ {id:'trio',name:'Mixed Spice Trio',hi:'गरम मसाला + हल्दी + लाल मिर्च',type:'3 packs',kind:'bundle',wt:'100 g + 250 g + 400 g',price:499,packs:['garam','haldi','chilli'],cover:'img/trio-photo.jpg',photos:['img/trio-photo.jpg'],pop:7,desc:'Garam masala, turmeric and red chilli: the three everyday spices in one box.',ing:'Garam Masala 100 g, Turmeric Powder 250 g, Red Chilli Powder 400 g',use:'Setting up a new kitchen, gifting'},
+ {id:'chaas',name:'Buttermilk & Lemon Masala',hi:'छाछ और लिंबू मसाला',type:'Spice blend',kind:'blend',wt:'110 g',price:199,packs:['chaas'],photos:['img/chaas-photo.jpg'],pop:4.5,isNew:1,veg:1,desc:'One masala, two drinks: stir it into cool buttermilk (chaas) or add it to lemon soda (nimbu soda). Dhaniya, jeera, pudina and kali mirch with salt.',ing:'Dhaniya (coriander) powder, jeera, kali mirch, pudina, sendha namak, common salt',use:'Buttermilk, lemon soda, raita, fruit, salads'},
+ {id:'chaas250',name:'Buttermilk & Lemon Masala 250 g',hi:'छाछ और लिंबू मसाला',type:'Spice blend',kind:'blend',wt:'250 g',price:299,packs:['chaas'],photos:['img/chaas-photo.jpg'],pop:4.6,isNew:1,veg:1,desc:'One masala, two drinks: stir it into cool buttermilk (chaas) or add it to lemon soda (nimbu soda). Dhaniya, jeera, pudina and kali mirch with salt.',ing:'Dhaniya (coriander) powder, jeera, kali mirch, pudina, sendha namak, common salt',use:'Buttermilk, lemon soda, raita, fruit, salads'},
+ {id:'chaasm',name:'Jeera Buttermilk Masala',hi:'जीरा छाछ मसाला',type:'Spice blend',kind:'blend',wt:'350 g',price:299,packs:['chaasj'],photos:['img/chaas-jeera-photo.jpg'],pop:4.7,isNew:1,veg:1,desc:'Our jeera-flavoured buttermilk (chaas) masala: roasted jeera with a little ajwain and salt. Just stir a spoon into chilled buttermilk.',ing:'Roasted jeera, sendha namak (pink salt), common salt, ajwain',use:'Buttermilk, raita, curd'},
+ {id:'fruitmix',name:'Royal Fruit Salad Mix',hi:'रॉयल फ्रूट सलाद मिक्स',type:'Dry fruit mix',kind:'blend',wt:'200 g',price:299,packs:['fruitmix'],photos:['img/fruit-mix-photo2.jpg','img/fruit-mix-back.jpg'],pop:4.8,isNew:1,veg:1,desc:'An instant base for homemade fruit salad: soak it in milk, add your fruits, and it is ready. No added sugar. Made with makhana, cashew, almond, pumpkin and sunflower seeds, white sesame and milk powder.',ing:'Fox nuts (makhana), cashew, almond, pumpkin seeds, sunflower seeds, white sesame (safed til), milk powder. Contains milk, cashew, almond and sesame.',use:'Fruit salad, milk, kheer, smoothies',how:['This mix is already a fine powder. Soak 2 spoons of it in milk for 1 to 1.5 hours. It becomes very soft.','Then run it in the mixer just once, for a few seconds, to make a smooth paste.','Make it as sweet as you like: add 1 or 2 soaked dates (khajur) while grinding. The milk powder gives a natural sweetness, and no sugar is added.','Add milk to make it thick or thin as you like, just like the creamy fruit salad you get outside.','Add your favourite chopped fruits like chikoo, banana, apple, pomegranate (anar) or any fruit you like. Mix and enjoy.'],store:'Can be stored anywhere at room temperature. Best before 7 months from manufacture.',note:'Daily health drink: mix 1 or 2 spoons in a glass of milk and drink every day. A tasty way to get your daily protein. Kids can have it daily too. High protein, no added sugar, no preservatives, no chemicals.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const CATS=[
+ {k:'all',l:'ALL SPICES',ic:'pot',c:'#e27a45'},{k:'garam',l:'GARAM MASALA',img:'garam'},{k:'turmeric',l:'TURMERIC',img:'haldi'},
+ {k:'blend',l:'SPICE BLENDS',ic:'pot',c:'#e27a45'},{k:'ground',l:'GROUND SPICES',ic:'leaf',c:'#6e9a4c'},{k:'bundle',l:'BUNDLES',ic:'box',c:'#c08a4e'},{k:'multi',l:'MULTIPACKS',ic:'bag',c:'#e0957a'}];
+const inCat=(p,k)=>k==='all'||(k==='garam'?p.packs.includes('garam'):k==='turmeric'?p.packs.includes('haldi'):p.kind===k);
+const rupee=n=>'₹'+n.toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const im=(k,cls,style,alt='')=>`<img class="pk ld ${cls||''}" src="${IMG[k]}" alt="${esc(alt)}" style="${style}" loading="lazy" decoding="async">`;
+const vis=p=>{if(p.cover)return `<span class="shot cov"><img class="pk ld" src="${p.cover}" alt="${esc(p.name)}" loading="lazy" decoding="async"></span>`;const k=p.packs,n=k.length;const order=n===3?[k[1],k[0],k[2]]:k;return `<span class="shot n${n}">${order.map((x,i)=>im(x,n===3&&i===1?'fr':'','',(n===1||(n===3&&i===1)||(n===2&&i===1))?p.name+' pouch':'')).join('')}</span>`};
+
+let cart={};try{cart=JSON.parse(localStorage.getItem('12f-shop-cart')||'{}')||{}}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('12f-shop-cart',JSON.stringify(cart))}catch(e){}};
+const items=()=>Object.keys(cart).filter(k=>byId[k]&&byId[k].price&&cart[k]>0);
+const total=()=>items().reduce((s,k)=>s+cart[k]*byId[k].price,0);
+const setCount=()=>{const n=items().reduce((s,k)=>s+cart[k],0),el=document.getElementById('count');el.textContent=n;n?el.removeAttribute('data-z'):el.setAttribute('data-z','')};
+const toast=(t,link)=>{const el=document.getElementById('toast');el.innerHTML=esc(t)+(link?` <a href="#cart">View cart</a>`:'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)};
+const addCart=(k,n=1)=>{const p=byId[k];if(!p||!p.price)return;cart[k]=(cart[k]||0)+n;saveCart();setCount();toast(`${p.name} added`,1)};
+const q={};const qv=k=>q[k]||1;
+
+const popCard=p=>`<article class="pc"><a class="vis" href="#product-${p.id}" aria-label="${esc(p.name)}">${vis(p)}</a>${p.veg?ic('leaf','lf'):''}
+<h3>${esc(p.name)}</h3><div class="row">${p.price?`<b>${rupee(p.price)}</b><button class="add" data-add="${p.id}">${ic('cart')}ADD</button>`:`<b style="color:var(--rd);font-size:14px">Coming soon</b><a class="add" href="#product-${p.id}" style="text-decoration:none">VIEW</a>`}</div></article>`;
+const catCard=p=>`<article class="cc"><div class="tp"><span>${esc(p.type)}${p.isNew?' · <b style="color:var(--r)">New</b>':''}</span>${p.veg?ic('leaf'):''}</div>
+<a class="vis" href="#product-${p.id}" aria-label="${esc(p.name)}">${vis(p)}</a>
+<h3><a href="#product-${p.id}">${esc(p.name)}</a></h3><p class="ds">${esc(p.desc)}</p>
+<div class="bt">${p.price?`<b>${rupee(p.price)}</b><div class="qa"><button data-qd="${p.id}" aria-label="One less">−</button><span id="q-${p.id}">${qv(p.id)}</span><button data-qi="${p.id}" aria-label="One more">+</button><button class="ca" data-addq="${p.id}" aria-label="Add ${esc(p.name)} to cart">${ic('cart')}</button></div>`:`<span class="soon">Coming soon</span><a class="ask" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi 12 Fairies, please tell me when '+p.name+' is available.')}">NOTIFY ME</a>`}</div></article>`;
+const skCards=n=>Array.from({length:n},()=>`<div class="cc" aria-hidden="true"><div class="sk" style="height:14px;width:40%"></div><div class="sk" style="height:150px;margin:18px 20%"></div><div class="sk" style="height:18px;width:60%"></div><div class="sk" style="height:12px;width:90%;margin-top:12px"></div><div class="sk" style="height:12px;width:70%;margin-top:6px"></div><div style="display:flex;justify-content:space-between;margin-top:auto"><div class="sk" style="height:26px;width:60px"></div><div class="sk" style="height:30px;width:90px"></div></div></div>`).join('');
+
+let flt={sort:'popular',type:'all',cat:'all',all:false};
+const TYPES=['all','blend','ground','bundle'],TL={all:'TYPE',blend:'BLENDS',ground:'GROUND',bundle:'PACKS'};
+const listed=()=>{let L=P.filter(p=>inCat(p,flt.cat)&&(flt.type==='all'||(flt.type==='bundle'?['bundle','multi'].includes(p.kind):p.kind===flt.type)));
+ if(flt.sort==='new')L.sort((a,b)=>(b.isNew||0)-(a.isNew||0)||a.pop-b.pop);else if(flt.sort==='price')L.sort((a,b)=>(a.price||1e9)-(b.price||1e9));else L.sort((a,b)=>a.pop-b.pop);return L};
+const catalog=(limit)=>{const L=listed(),show=limit&&!flt.all?L.slice(0,limit):L;
+ return `<div class="flt" role="toolbar" aria-label="Sort and filter"><button data-sort="popular" aria-pressed="${flt.sort==='popular'}">POPULAR</button><button data-sort="new" aria-pressed="${flt.sort==='new'}">NEW IN</button><button data-sort="price" aria-pressed="${flt.sort==='price'}">PRICE</button><button data-type aria-pressed="${flt.type!=='all'}">${TL[flt.type]}</button></div>
+ <div class="cgrid" id="cgrid">${show.length?show.map(catCard).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--soft)">Nothing here yet. Try another category.</p>'}</div>
+ ${limit&&L.length>limit&&!flt.all?`<button class="more" data-more>SHOW MORE ${ic('down')}</button>`:''}`};
+const catTiles=()=>`<div class="cats" id="cats">${CATS.map(c=>`<button class="cat" data-cat="${c.k}" aria-pressed="${flt.cat===c.k}">${c.img?`<img src="${IMG[c.img]}" alt="">`:ic(c.ic,'',`fill:${c.c}`)}${c.l}</button>`).join('')}</div>
+ <div class="carr"><button class="ar" data-cs="-1" aria-label="Previous category">${ic('left')}</button>${CATS.slice(1,6).map((c,i)=>`<i class="${CATS.findIndex(x=>x.k===flt.cat)===i+1?'on':''}"></i>`).join('')}<button class="ar" data-cs="1" aria-label="Next category">${ic('right')}</button></div>`;
+const dlv=()=>'<span style="text-align:right">One time for the whole order,<br>about ₹50–60 by weight</span>';
+const delivery=()=>`<div class="dl"><div><h3>HOW TO ORDER</h3>
+ <div class="how">${ic('laptop')}<div><b>ONLINE</b><p>Choose your spices, review your cart and check out on this website.</p></div></div>
+ <div class="how">${ic('phone')}<div><b>BY PHONE</b><p>Call +91 95102 05584 for orders and product questions.</p></div></div>
+ <h3 style="margin-top:34px">RECEIVING YOUR ORDER</h3>
+ <div class="how">${ic('box')}<div><b>DELIVERY</b><p>We ship across India. <b>One delivery charge for the whole order</b>, not for each item, even if you buy 4 or 5 things. It is set by the parcel weight, usually about ₹50–60, and we confirm it on WhatsApp with your order.</p></div></div>
+ <div class="how">${ic('bag')}<div><b>PICKUP ENQUIRIES</b><p>Call ahead to confirm availability before visiting in Surat.</p></div></div></div>
+ <div><h3>FIND US ON THE MAP</h3><div class="map"><img class="ld" src="img/map-limbayat.webp" alt="Map of Limbayat, Surat"><div class="lbl">${ic('pin')}Near Sanjay Nagar Circle, Limbayat, Surat</div><div class="cr">Map: Esri, HERE, Garmin, OpenStreetMap contributors</div></div>
+ <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=21.1740099%2C72.8629754">${ic('ext')}Open live map and directions</a>
+ <div class="inf"><div>${ic('check')}<span><b>ORDER SUPPORT</b><p>Talk to us about your order.</p></span></div><div>${ic('clock')}<span><b>DISPATCH TIMING</b><p>Confirm timing when you order.</p></span></div><div>${ic('card')}<span><b>PAYMENT</b><p>Online payment, confirmed on WhatsApp.</p></span></div></div></div></div>`;
+
+let slide=0;const SL=[['trio','img/trio-photo.jpg','w'],['garam','img/gm-photo-front.jpg','t'],['garam','img/gm-photo-back.jpg','t']];
+const hero=()=>`<section class="hero"><div class="in"><div class="curve"></div>
+ <div class="txt"><nav class="tags" aria-label="Shop by type"><a href="#shop" data-go="blend">BLENDS</a><a href="#shop" data-go="ground">GROUND SPICES</a><a href="#shop" data-go="bundle">BUNDLES</a></nav>
+ <h1 class="hl">AUTHENTIC<br><em>INDIAN</em> <b>SPICES</b><br>BY 12 FAIRIES</h1><p class="hp">Every product is good, pure and premium quality.</p><br><a class="cta" href="#shop">SHOP SPICES ${ic('cart','',`width:21px;height:21px`)}</a></div>
+ <div class="stage" id="stage"><svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="${I.leaf}"/></svg>${stageImgs()}</div>
+ <div class="dots" role="tablist" aria-label="Hero slides">${SL.map((s,i)=>`<button role="tab" aria-label="Slide ${i+1}: ${esc(byId[s[0]].name)}" aria-current="${i===slide}" data-sl="${i}"></button>`).join('')}</div>
+ <div class="hgh"><div>${ic('pot','',`fill:#e65443`)}<span>HOMEMADE<br>SPICE BLENDS</span></div><hr><div>${ic('check','',`fill:#e65443`)}<span>PREMIUM<br>QUALITY</span></div><hr><div>${ic('leaf','',`fill:#e65443`)}<span>100%<br>VEGETARIAN</span></div><hr><div>${ic('truck','',`fill:#e65443`)}<span>PACKED<br>IN SURAT</span></div></div>
+ </div></section>`;
+function stageImgs(){const s=SL[slide],p=byId[s[0]];return `<a class="grp ph ${s[2]}" href="#product-${s[0]}" aria-label="${esc(p.name)}"><img class="tp" src="${s[1]}" alt="${esc(p.name)} photo"></a>`}
+const setSlide=i=>{slide=(i+SL.length)%SL.length;const st=document.getElementById('stage');if(!st)return;st.querySelectorAll('.grp').forEach(e=>e.remove());st.insertAdjacentHTML('beforeend',stageImgs());document.querySelectorAll('[data-sl]').forEach(b=>b.setAttribute('aria-current',+b.dataset.sl===slide))};
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer;
+
+const V={
+ home:()=>`${hero()}
+ <section class="sec pop"><div class="wrap" style="position:relative;max-width:1200px"><div class="seal"><img src="img/seal.webp" alt="Original 12 Fairies seal"></div></div>
+ <div class="wrap"><h2 class="ttl">Popular picks</h2><div class="pgrid">${P.filter(p=>p.price).sort((a,b)=>a.pop-b.pop).slice(0,4).map(popCard).join('')}</div></div></section>
+ <section class="sec" style="padding-top:20px"><div class="wrap"><h2 class="ttl">New at 12 Fairies</h2><div class="pgrid">${P.filter(p=>p.isNew).map(popCard).join('')}</div></div></section>
+ <section class="sec" style="padding-top:20px"><div class="wrap"><h2 class="ttl">Shop by category</h2>${catTiles()}</div></section>
+ <section class="sec" id="all" style="padding-top:20px"><div class="wrap"><h2 class="ttl">All spices</h2><div id="catw">${catalog(6)}</div></div></section>
+ <section class="sec" id="deliv" style="padding-top:10px"><div class="wrap"><h2 class="ttl">Delivery</h2>${delivery()}</div></section>`,
+ shop:()=>`<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Shop</div><h1 class="ttl">All spices</h1>${catTiles()}<div id="catw">${catalog(0)}</div></div></section>`,
+ product:id=>{const p=byId[id];if(!p)return V.notfound();const rel=P.filter(x=>x.id!==id&&x.price).filter(x=>x.packs.some(k=>p.packs.includes(k))||x.kind===p.kind).slice(0,4);
+ return `<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / ${esc(p.name)}</div>
+ <div class="pd">${p.photos?`<div class="gph"><img id="gphMain" src="${p.photos[0]}" style="${p.cover?'aspect-ratio:4/3':''}" alt="${esc(p.name)} pouch photo">${p.photos.length>1?`<div class="gth">${p.photos.map((u,i)=>`<button data-ph="${u}" aria-pressed="${i===0}" aria-label="Photo ${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}</div>`:`<div class="gal"><div class="vis">${vis(p)}</div></div>`}
+ <div class="pinfo"><div class="lb">${esc(p.type)}${p.isNew?' · New':''}</div><h1>${esc(p.name)}</h1><div class="hi">${esc(p.hi)}</div>
+ <div class="pr">${p.price?`<b>${rupee(p.price)}</b><span>${esc(p.wt)}</span>`:`<b style="font-size:22px;color:var(--rd)">Coming soon</b>`}</div>
+ <p class="d">${esc(p.desc)}</p>
+ <div class="buy">${p.price?`<div class="qb"><button data-pq="-1" aria-label="One less">−</button><span id="pq">1</span><button data-pq="1" aria-label="One more">+</button></div><button class="btn" data-padd="${p.id}">${ic('cart')}ADD TO CART</button><button class="btn dk" data-pbuy="${p.id}">BUY NOW</button>`:`<a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi 12 Fairies, please tell me when '+p.name+' is available.')}">NOTIFY ME ON WHATSAPP</a>`}</div>
+ <dl class="facts"><div><dt>Inside</dt><dd>${esc(p.ing)}</dd></div><div><dt>Best for</dt><dd>${esc(p.use)}</dd></div>${p.life?`<div><dt>Stays fresh</dt><dd>${esc(p.life)}</dd></div>`:''}<div><dt>Store</dt><dd>${p.store||'Airtight jar, away from sunlight and moisture'}</dd></div><div><dt>Made by</dt><dd>Ritu Enterprise, Surat · FSSAI licensed</dd></div></dl>${p.how?`<div class="how2"><h3>How to make fruit salad</h3><ol>${p.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${p.note?`<p>${esc(p.note)}</p>`:''}</div>`:''}</div></div>
+ ${rel.length?`<div class="rel"><h2 class="ttl" style="text-align:left;font-size:22px">You may also like</h2><div class="pgrid" style="justify-content:start">${rel.map(popCard).join('')}</div></div>`:''}</div></section>`},
+ cart:()=>{const ids=items();if(!ids.length)return `<section class="page"><div class="wrap"><div class="box emp"><img src="img/seal.webp" alt=""><h1 style="font-size:24px">Your cart is empty</h1><p style="color:var(--soft);margin:8px 0 22px">Add some spices to get started.</p><a class="btn" href="#shop">SHOP SPICES</a></div></div></section>`;
+ return `<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Cart</div><h1 class="ttl" style="text-align:left;margin-bottom:20px">Your cart</h1>
+ <div class="ct"><div class="box">${ids.map(k=>{const p=byId[k];return `<div class="li"><a class="th" href="#product-${k}">${im(p.packs[0],'','',p.name)}</a><div><h3>${esc(p.name)}</h3><small>${esc(p.wt)} · ${rupee(p.price)} each</small></div>
+ <div class="rt"><div class="qa"><button data-cd="${k}" aria-label="One less">−</button><span>${cart[k]}</span><button data-ci="${k}" aria-label="One more">+</button></div><b>${rupee(cart[k]*p.price)}</b><button class="rm" data-crm="${k}">${ic('del')}Remove</button></div></div>`}).join('')}</div>
+ <aside class="box sum"><h2 style="font-size:18px;margin-bottom:10px">Order summary</h2><div><span>Subtotal</span><b>${rupee(total())}</b></div><div><span>Delivery</span>${dlv()}</div><div class="tt"><span>Total</span><span>${rupee(total())}</span></div>
+ <p class="note">Fresh food, packed for you: orders can't be cancelled after payment. Damaged or wrong pouch? We replace it.</p>
+ <a class="btn" href="#checkout" style="width:100%">CHECKOUT</a><a href="#shop" style="display:block;text-align:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--r)">Continue shopping</a></aside></div></div></section>`},
+ checkout:()=>{const ids=items();if(!ids.length)return V.cart();let d={};try{d=JSON.parse(localStorage.getItem('12f-shop-addr')||'{}')||{}}catch(e){}const v=k=>esc(d[k]||'');
+ return `<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#cart">Cart</a> / Checkout</div>
+ <div class="stp"><span class="on"><i>1</i>Cart</span>—<span class="on"><i>2</i>Details</span>—<span><i>3</i>Payment</span>—<span><i>4</i>Confirm</span></div>
+ <div class="ct"><form class="box" id="co" novalidate><h2 style="font-size:18px;margin-bottom:16px">Delivery details</h2><div class="fm">
+ <label class="full">Full name<input name="name" autocomplete="name" value="${v('name')}" required><span class="er"></span></label>
+ <label>Mobile number<input name="phone" inputmode="tel" autocomplete="tel" value="${v('phone')}" required><span class="er"></span></label>
+ <label>Email (optional)<input name="email" type="email" autocomplete="email" value="${v('email')}"><span class="er"></span></label>
+ <label class="full">Address<textarea name="addr" rows="3" autocomplete="street-address" required>${v('addr')}</textarea><span class="er"></span></label>
+ <label>City<input name="city" autocomplete="address-level2" value="${v('city')||'Surat'}" required><span class="er"></span></label>
+ <label>Pincode<input name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${v('pin')}" required><span class="er"></span></label>
+ <label class="full">State<select name="state" autocomplete="address-level1">${['Gujarat','Maharashtra','Rajasthan','Madhya Pradesh','Delhi','Karnataka','Tamil Nadu','Uttar Pradesh','West Bengal','Telangana','Other'].map(s=>`<option${(d.state||'Gujarat')===s?' selected':''}>${s}</option>`).join('')}</select></label></div>
+ <h2 style="font-size:18px;margin:22px 0 12px">Delivery method</h2><div class="opt">
+ <label><input type="radio" name="ship" value="Home delivery" checked><span><b>Home delivery</b>Courier to your address. One delivery charge for the whole order, set by weight (usually about ₹50–60), confirmed on WhatsApp.</span></label>
+ <label><input type="radio" name="ship" value="Pickup in Surat"><span><b>Pickup in Surat</b>Collect from Limbayat. We call to confirm the time.</span></label></div>
+ <h2 style="font-size:18px;margin:22px 0 12px">Payment</h2><div class="opt"><label><input type="radio" name="pay" value="Online" checked><span><b>Pay online</b>UPI, cards or net banking on a secure payment page.</span></label></div>
+ <p class="note">Fresh food, packed for you: orders can't be cancelled after payment. Damaged or wrong pouch? We replace it.</p>
+ <button class="btn" style="width:100%" type="submit">PLACE ORDER · ${rupee(total())}</button></form>
+ <aside class="box sum"><h2 style="font-size:18px;margin-bottom:10px">Your order</h2>${ids.map(k=>`<div><span>${esc(byId[k].name)} × ${cart[k]}</span><b>${rupee(cart[k]*byId[k].price)}</b></div>`).join('')}<div><span>Delivery</span>${dlv()}</div><div class="tt"><span>Total</span><span>${rupee(total())}</span></div></aside></div></div></section>`},
+ done:()=>{let o=null;try{o=JSON.parse(sessionStorage.getItem('12f-last')||'null')}catch(e){}if(!o)return V.home();
+ const msg=`Hi 12 Fairies, I placed order ${o.id} on your website.\n${o.lines.join('\n')}\nTotal: ${rupee(o.total)} (plus one-time delivery charge)\n\nName: ${o.d.name}\nMobile: ${o.d.phone}\nAddress: ${o.d.addr}, ${o.d.city}, ${o.d.state} ${o.d.pin}\nDelivery: ${o.d.ship}\nPayment: ${PAY_LINK?'paid online, payment ID: ':'please share payment details'}`;
+ return `<section class="page"><div class="wrap"><div class="stp" style="justify-content:center"><span class="on"><i>1</i>Cart</span>—<span class="on"><i>2</i>Details</span>—<span class="on"><i>3</i>Payment</span>—<span class="on"><i>4</i>Confirm</span></div>
+ <div class="box done"><div class="ok">${ic('check')}</div><h1 style="font-size:26px">Thank you, ${esc(o.d.name.split(' ')[0])}!</h1><p style="color:var(--soft);margin-top:6px">Your order is saved. Two quick steps to finish:</p><div class="oid">Order ${esc(o.id)}</div>
+ <div class="sum" style="text-align:left;max-width:420px;margin:0 auto 20px">${o.lines.map(l=>`<div><span>${esc(l)}</span></div>`).join('')}<div class="tt"><span>Total</span><span>${rupee(o.total)}</span></div></div>
+ <div style="display:grid;gap:12px;max-width:420px;margin:0 auto"><a class="btn" ${PAY_LINK?`href="${PAY_LINK}"`:'href="#" aria-disabled="true" data-nopay'}>1. ${PAY_LINK?'PAY '+rupee(o.total)+' ONLINE':'ONLINE PAYMENT STARTING SOON'}</a>
+ <a class="btn dk" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">2. CONFIRM ORDER ON WHATSAPP</a></div>
+ <p style="font-size:12px;color:var(--soft);margin-top:16px">We reply on WhatsApp to confirm, then pack your parcel.</p></div></div></section>`},
+ delivery:()=>`<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Delivery</div><h1 class="ttl">Delivery</h1>${delivery()}</div></section>`,
+ contact:()=>`<section class="page"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Contact</div><h1 class="ttl">Contact</h1>
+ <div class="dl"><div><h3>TALK TO US</h3><div class="how">${ic('phone')}<div><b>PHONE AND WHATSAPP</b><p>+91 95102 05584</p></div></div><div class="how">${ic('pin')}<div><b>ADDRESS</b><p>Ritu Enterprise, Plot 94, Mahaprabhu Nagar 2, Limbayat Road, Near Sanjay Nagar Circle, Surat 395012</p></div></div>
+ <div class="how">${ic('check')}<div><b>EMAIL</b><p>hello.12fairies@gmail.com</p></div></div><a class="btn" href="https://wa.me/${WA}">MESSAGE ON WHATSAPP</a></div>
+ <div><h3>FIND US ON THE MAP</h3><div class="map"><img class="ld" src="img/map-limbayat.webp" alt="Map of Limbayat, Surat"><div class="lbl">${ic('pin')}Near Sanjay Nagar Circle, Limbayat, Surat</div><div class="cr">Map: Esri, HERE, Garmin, OpenStreetMap contributors</div></div><a class="mapa" href="https://www.google.com/maps/search/?api=1&query=21.1740099%2C72.8629754">${ic('ext')}Open live map and directions</a></div></div></div></section>`,
+ notfound:()=>`<section class="page"><div class="wrap box emp"><h1 style="font-size:24px">Page not found</h1><a class="btn" href="#home" style="margin-top:16px">GO HOME</a></div></section>`
+};
+const SKEL={
+ home:()=>`<section class="hero"><div class="in"><div class="curve"></div><div class="txt"><div class="sk" style="height:14px;width:60%;background-color:#ffe66b"></div><div class="sk" style="height:42px;width:80%;margin-top:30px"></div><div class="sk" style="height:42px;width:90%;margin-top:10px"></div><div class="sk" style="height:42px;width:70%;margin-top:10px"></div><div class="sk" style="height:56px;width:190px;margin-top:30px"></div></div><div class="stage"><div class="sk grp" style="width:280px"></div></div></div></section><section class="sec"><div class="wrap"><div class="cgrid">${skCards(3)}</div></div></section>`,
+ grid:()=>`<section class="page"><div class="wrap"><div class="sk" style="height:12px;width:120px;margin-bottom:22px"></div><div class="sk" style="height:34px;width:240px;margin:0 auto 30px"></div><div class="cgrid">${skCards(6)}</div></div></section>`,
+ product:()=>`<section class="page"><div class="wrap"><div class="sk" style="height:12px;width:200px;margin-bottom:22px"></div><div class="pd"><div class="sk" style="aspect-ratio:1;border-radius:27px"></div><div><div class="sk" style="height:12px;width:30%"></div><div class="sk" style="height:38px;width:70%;margin-top:12px"></div><div class="sk" style="height:30px;width:30%;margin-top:22px"></div><div class="sk" style="height:14px;margin-top:22px"></div><div class="sk" style="height:14px;width:85%;margin-top:8px"></div><div class="sk" style="height:50px;width:70%;margin-top:28px"></div><div class="sk" style="height:150px;margin-top:22px"></div></div></div></div></section>`,
+ list:()=>`<section class="page"><div class="wrap"><div class="sk" style="height:34px;width:200px;margin-bottom:22px"></div><div class="ct"><div class="box">${[1,2].map(()=>`<div class="li"><div class="sk" style="height:86px"></div><div><div class="sk" style="height:16px;width:60%"></div><div class="sk" style="height:12px;width:40%;margin-top:8px"></div></div><div class="sk" style="height:30px;width:90px"></div></div>`).join('')}</div><div class="box"><div class="sk" style="height:200px"></div></div></div></div></section>`
+};
+const app=document.getElementById('app');
+const parse=()=>{const h=location.hash.slice(1)||'home';if(h.startsWith('product-'))return{v:'product',id:h.slice(8)};return{v:V[h]&&h!=='notfound'?h:(h==='all'||h==='deliv'?'home':'notfound')}};
+let first=true;
+function drwHTML(){const v=(location.hash.slice(1)||'home').split('-')[0];const L=[['home','pot','Home'],['shop','leaf','Shop all spices'],['cart','cart','Cart'],['delivery','truck','Delivery'],['contact','phone','Contact']];
+const S=['garam','haldi','chilli','dhaniya','chaas','pack3'].map(k=>byId[k]).filter(Boolean);
+return `<div class="dh"><img src="img/seal.webp" alt="12 Fairies"><div><b>12 Fairies</b><small>Homemade spices from Surat</small></div><button class="dx" data-close aria-label="Close menu">×</button></div>
+${L.map(([h,i,l])=>`<a href="#${h}" class="${v===h?'on':''}">${ic(i)}${l}</a>`).join('')}
+<div class="dsub">OUR SPICES</div>${S.map(p=>`<a class="pi" href="#product-${p.id}"><img src="${p.cover||(p.photos&&p.photos[0])||IMG[p.packs[0]]}" alt="">${esc(p.name)}<span>${rupee(p.price)}</span></a>`).join('')}
+<div class="dft"><a href="tel:+919510205584">${ic('phone')}+91 95102 05584</a><a href="https://wa.me/${WA}">${ic('check')}Order help on WhatsApp</a><a href="https://www.instagram.com/12fairies_spices/">${ic('ext')}@12fairies_spices</a></div>`}
+function route(){const r=parse();clearInterval(timer);document.body.classList.toggle('home',r.v==='home');
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===r.v));
+ document.getElementById('drw').classList.remove('on');
+ const sk=r.v==='home'?SKEL.home:r.v==='product'?SKEL.product:['cart','checkout','done'].includes(r.v)?SKEL.list:SKEL.grid;
+ app.innerHTML=sk();window.scrollTo({top:0,behavior:'instant'});
+ setTimeout(()=>{app.innerHTML=V[r.v](r.id);wire();const t=location.hash.slice(1);if(t==='all'||t==='deliv'){const el=document.getElementById(t);el&&el.scrollIntoView()}
+  if(r.v==='home'&&!red)timer=setInterval(()=>setSlide(slide+1),5000);
+  document.title=(r.v==='product'&&byId[r.id]?byId[r.id].name+' · ':r.v!=='home'?r.v[0].toUpperCase()+r.v.slice(1)+' · ':'')+'12 Fairies Spices'},first?550:380);first=false}
+function wire(){app.querySelectorAll('img.ld').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('on');else{i.addEventListener('load',()=>i.classList.add('on'));i.addEventListener('error',()=>i.classList.add('on'))}})}
+const rerenderCat=()=>{const w=document.getElementById('catw');if(w){w.innerHTML=catalog(parse().v==='home'?6:0);wire()}const c=document.getElementById('cats');if(c){c.outerHTML;document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===flt.cat));document.querySelectorAll('.carr i').forEach((d,i)=>d.classList.toggle('on',CATS.findIndex(x=>x.k===flt.cat)===i+1))}};
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.ph){document.getElementById('gphMain').src=d.ph;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(t.id==='menuBtn'){document.getElementById('drwNav').innerHTML=drwHTML();document.getElementById('drw').classList.add('on');return}
+ if(e.target.closest('[data-close]')){document.getElementById('drw').classList.remove('on');return}
+ if(d.add){addCart(d.add);return}
+ if(d.qi||d.qd){const k=d.qi||d.qd;q[k]=Math.max(1,Math.min(20,qv(k)+(d.qi?1:-1)));const s=document.getElementById('q-'+k);if(s)s.textContent=q[k];return}
+ if(d.addq){addCart(d.addq,qv(d.addq));q[d.addq]=1;const s=document.getElementById('q-'+d.addq);if(s)s.textContent=1;return}
+ if(d.sort){flt.sort=d.sort;rerenderCat();return}
+ if('type' in d){flt.type=TYPES[(TYPES.indexOf(flt.type)+1)%TYPES.length];rerenderCat();return}
+ if('more' in d){flt.all=true;rerenderCat();return}
+ if(d.cat){flt.cat=d.cat;flt.all=false;rerenderCat();t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});return}
+ if(d.cs){const i=CATS.findIndex(x=>x.k===flt.cat);flt.cat=CATS[(i+(+d.cs)+CATS.length)%CATS.length].k;flt.all=false;rerenderCat();const b=document.querySelector(`.cat[data-cat="${flt.cat}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});return}
+ if(d.go){flt={sort:'popular',type:d.go,cat:'all',all:false};return}
+ if(d.sl){setSlide(+d.sl);clearInterval(timer);return}
+ if(d.pq){const s=document.getElementById('pq');s.textContent=Math.max(1,Math.min(20,+s.textContent+(+d.pq)));return}
+ if(d.padd){addCart(d.padd,+document.getElementById('pq').textContent);return}
+ if(d.pbuy){addCart(d.pbuy,+document.getElementById('pq').textContent);location.hash='checkout';return}
+ if(d.ci||d.cd){const k=d.ci||d.cd;cart[k]=(cart[k]||0)+(d.ci?1:-1);if(cart[k]<=0)delete cart[k];saveCart();setCount();app.innerHTML=V.cart();wire();return}
+ if(d.crm){delete cart[d.crm];saveCart();setCount();app.innerHTML=V.cart();wire();toast('Removed from cart');return}
+ if('nopay' in d){e.preventDefault();toast('Online payment is starting soon. Please confirm on WhatsApp.');return}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='co')return;e.preventDefault();const f=e.target,F=f.elements;const val=k=>(F[k]&&F[k].value||'').trim();
+ const rules={name:v=>v.length>1||'Please enter your name',phone:v=>v.replace(/\D/g,'').length>=10||'Enter a 10-digit mobile number',email:v=>!v||/^\S+@\S+\.\S+$/.test(v)||'Check this email',addr:v=>v.length>5||'Please enter your full address',city:v=>v.length>1||'Enter your city',pin:v=>/^\d{6}$/.test(v)||'Enter a 6-digit pincode'};
+ let ok=true,firstBad=null;for(const k in rules){const r=rules[k](val(k)),er=F[k].parentElement.querySelector('.er');if(r!==true){ok=false;er.textContent=r;firstBad=firstBad||F[k]}else er.textContent=''}
+ if(!ok){firstBad.focus();return}
+ const d={name:val('name'),phone:val('phone'),email:val('email'),addr:val('addr'),city:val('city'),pin:val('pin'),state:val('state'),ship:f.querySelector('[name=ship]:checked').value};
+ try{localStorage.setItem('12f-shop-addr',JSON.stringify(d))}catch(err){}
+ const now=new Date(),id='12F-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const o={id,d,total:total(),lines:items().map(k=>`${byId[k].name} ${byId[k].wt} × ${cart[k]} = ${rupee(cart[k]*byId[k].price)}`)};
+ try{sessionStorage.setItem('12f-last',JSON.stringify(o))}catch(err){}cart={};saveCart();setCount();location.hash='done'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('drw').classList.remove('on')});
+addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('lift',scrollY>10),{passive:true});
+addEventListener('hashchange',route);
+setCount();route();
+}
+</script>
+</body>
+</html>
