@@ -1,0 +1,6 @@
+{
+  "name": "12-fairies-spices",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
