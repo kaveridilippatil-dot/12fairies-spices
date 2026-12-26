@@ -48,7 +48,9 @@ export default async function handler(req, res) {
   }
 
   const pickup = body?.customer?.ship === 'Pickup in Surat';
-  const delivery = shippingFee(totalGrams, pickup);
+  // TEST: coriander-only orders ship free (temporary, for checking payments)
+  const testOnly = lines.length > 0 && items.every((it) => it.id === 'dhaniya');
+  const delivery = testOnly ? 0 : shippingFee(totalGrams, pickup);
   totalRupees += delivery;
   lines.push(`Delivery ${delivery ? 'Rs ' + delivery : 'free (pickup)'}`);
 

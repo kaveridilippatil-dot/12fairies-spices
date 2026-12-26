@@ -311,7 +311,11 @@ img[src*="photo"]:not([src*="trio"]){border-radius:12px;object-fit:cover;aspect-
 
 <script>
 {
-const API='/api';/* secure payment runs through the site's own server functions; no keys live in this page */
+const API='/api';
+/* Meta Pixel: put the Pixel ID between the quotes to turn it on. Empty = off, nothing loads. */
+const PIXEL_ID='';
+const px=(...a)=>{try{window.fbq&&window.fbq(...a)}catch(e){}};
+if(/^\d{10,20}$/.test(PIXEL_ID)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID)}/* secure payment runs through the site's own server functions; no keys live in this page */
 let rzpLoad=null;
 const loadRzp=()=>rzpLoad||(rzpLoad=new Promise((ok,no)=>{if(window.Razorpay)return ok();const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>ok();s.onerror=()=>{rzpLoad=null;no(new Error('load'))};document.head.appendChild(s)}));
 const WA='919510205584';
@@ -337,7 +341,7 @@ const P=[
  {id:'garam',name:'Garam Masala',hi:'गरम मसाला',type:'Spice blend',kind:'blend',wt:'200 g',price:260,packs:['garam'],photos:['img/gm-photo-front.jpg','img/gm-photo-white.jpg','img/gm-photo-back.jpg'],pop:1,veg:1,desc:'Our royal blend: 19 whole spices with makhana, magaj and charoli. Warming for dals, curries, biryani and sabzi.',ing:'19 whole spices including laung, dalchini, elaichi, jaiphal, javitri and shahi jeera, with makhana, magaj and charoli',use:'Sabzi, biryani, pulao, paneer, curries',life:'12 months'},
  {id:'haldi',name:'Turmeric Powder',hi:'हल्दी पाउडर',type:'Ground spice',kind:'ground',wt:'200 g',price:169,packs:['haldi'],photos:['img/haldi-photo.jpg'],pop:2,veg:1,desc:'Earthy turmeric from whole roots, ground fresh. Golden colour that comes only from the root.',ing:'Whole turmeric roots only',use:'Dal, tadka, rice, haldi doodh'},
  {id:'chilli',name:'Red Chilli Powder',hi:'लाल मिर्च पाउडर',type:'Ground spice',kind:'ground',wt:'400 g',price:281,packs:['chilli'],photos:['img/chilli-photo.jpg'],pop:3,veg:1,desc:'Whole red chillies, cleaned and dried at home, then ground in small lots. No added colour.',ing:'Whole red chillies only',use:'Dal tadka, sabzi, curries, chutney',life:'12 months'},
- {id:'dhaniya',name:'Coriander Powder',hi:'धनिया पाउडर',type:'Ground spice',kind:'ground',wt:'200 g',price:169,packs:['dhaniya'],photos:['img/dhaniya-photo.jpg'],pop:5,veg:1,desc:'Coriander seeds cleaned by hand and chakki ground for a fresh, citrusy aroma.',ing:'Coriander seeds only',use:'Sabzi, curries, chaat, raita'},
+ {id:'dhaniya',name:'Coriander Powder',hi:'धनिया पाउडर',type:'Ground spice',kind:'ground',wt:'200 g',price:10,packs:['dhaniya'],photos:['img/dhaniya-photo.jpg'],pop:5,veg:1,desc:'Coriander seeds cleaned by hand and chakki ground for a fresh, citrusy aroma.',ing:'Coriander seeds only',use:'Sabzi, curries, chaat, raita'},
  {id:'duo',name:'The Pantry Duo',hi:'गरम मसाला + हल्दी',type:'2 packs',kind:'bundle',wt:'100 g + 250 g',price:309,packs:['garam','haldi'],pop:4,desc:'One garam masala and one turmeric powder for the everyday pantry.',ing:'Garam Masala 100 g, Turmeric Powder 250 g',use:'Everyday cooking'},
  {id:'gmtwin',name:'Garam Masala 250 g',hi:'गरम मसाला',type:'Spice blend',kind:'blend',wt:'250 g',price:299,packs:['garam'],photos:['img/gm-photo-front.jpg','img/gm-photo-white.jpg','img/gm-photo-back.jpg'],pop:6,veg:1,desc:'A bigger pouch of our royal blend: 19 whole spices with makhana, magaj and charoli. Warming for dals, curries, biryani and sabzi.',ing:'19 whole spices including laung, dalchini, elaichi, jaiphal, javitri and shahi jeera, with makhana, magaj and charoli',use:'Sabzi, biryani, pulao, paneer, curries',life:'12 months'},
  {id:'pack3',name:'Pack of 3 Trial Pack',hi:'गरम मसाला + हल्दी + लाल मिर्च',type:'3 packs',kind:'bundle',wt:'50 g + 60 g + 60 g',price:299,packs:['garam','haldi','chilli'],cover:'img/trio-photo.jpg',photos:['img/trio-photo.jpg'],pop:3.5,isNew:1,veg:1,desc:'Try all three: our homemade garam masala with turmeric and red chilli powder in small pouches. A good way to taste 12 Fairies for the first time.',ing:'Garam Masala 50 g, Turmeric Powder 60 g, Red Chilli Powder 60 g',use:'Trying 12 Fairies, small kitchens, gifting'},
@@ -362,11 +366,11 @@ const saveCart=()=>{try{localStorage.setItem('12f-shop-cart',JSON.stringify(cart
 const items=()=>Object.keys(cart).filter(k=>byId[k]&&byId[k].price&&cart[k]>0);
 const total=()=>items().reduce((s,k)=>s+cart[k]*byId[k].price,0);
 const grams=p=>(String(p.wt).match(/\d+(?:\.\d+)?\s*(?:kg|g)/gi)||[]).reduce((s,m)=>s+(/kg/i.test(m)?parseFloat(m)*1000:parseFloat(m)),0);
-const shipFee=(pickup)=>{if(pickup)return 0;const g=items().reduce((s,k)=>s+cart[k]*grams(byId[k]),0);if(!g)return 0;return 60+40*Math.max(0,Math.ceil((g-1000)/1000))};
+const shipFee=(pickup)=>{if(pickup)return 0;if(items().length&&items().every(k=>k==='dhaniya'))return 0;/* TEST: free delivery for coriander-only orders */const g=items().reduce((s,k)=>s+cart[k]*grams(byId[k]),0);if(!g)return 0;return 60+40*Math.max(0,Math.ceil((g-1000)/1000))};
 const grand=(pickup)=>total()+shipFee(pickup);
 const setCount=()=>{const n=items().reduce((s,k)=>s+cart[k],0),el=document.getElementById('count');el.textContent=n;n?el.removeAttribute('data-z'):el.setAttribute('data-z','')};
 const toast=(t,link)=>{const el=document.getElementById('toast');el.innerHTML=esc(t)+(link?` <a href="#cart">View cart</a>`:'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)};
-const addCart=(k,n=1)=>{const p=byId[k];if(!p||!p.price)return;cart[k]=(cart[k]||0)+n;saveCart();setCount();toast(`${p.name} added`,1)};
+const addCart=(k,n=1)=>{const p=byId[k];if(!p||!p.price)return;cart[k]=(cart[k]||0)+n;saveCart();setCount();px('track','AddToCart',{content_ids:[k],content_name:p.name,content_type:'product',value:p.price*n,currency:'INR'});toast(`${p.name} added`,1)};
 const q={};const qv=k=>q[k]||1;
 
 const popCard=p=>`<article class="pc"><a class="vis" href="#product-${p.id}" aria-label="${esc(p.name)}">${vis(p)}</a>${p.veg?ic('leaf','lf'):''}
@@ -482,7 +486,10 @@ return `<div class="dh"><img src="img/seal.webp" alt="12 Fairies"><div><b>12 Fai
 ${L.map(([h,i,l])=>`<a href="#${h}" class="${v===h?'on':''}">${ic(i)}${l}</a>`).join('')}
 <div class="dsub">OUR SPICES</div>${S.map(p=>`<a class="pi" href="#product-${p.id}"><img src="${p.cover||(p.photos&&p.photos[0])||IMG[p.packs[0]]}" alt="">${esc(p.name)}<span>${rupee(p.price)}</span></a>`).join('')}
 <div class="dft"><a href="tel:+919510205584">${ic('phone')}+91 95102 05584</a><a href="https://wa.me/${WA}">${ic('check')}Order help on WhatsApp</a><a href="https://www.instagram.com/12fairies_spices/">${ic('ext')}@12fairies_spices</a></div>`}
-function route(){const r=parse();clearInterval(timer);document.body.classList.toggle('home',r.v==='home');
+function route(){const r=parse();clearInterval(timer);px('track','PageView');
+ if(r.v==='product'&&byId[r.id])px('track','ViewContent',{content_ids:[r.id],content_name:byId[r.id].name,content_type:'product',value:byId[r.id].price,currency:'INR'});
+ if(r.v==='checkout')px('track','InitiateCheckout',{content_ids:items(),num_items:items().reduce((t,k)=>t+cart[k],0),value:total(),currency:'INR'});
+ if(r.v==='done'){try{const o=JSON.parse(sessionStorage.getItem('12f-last')||'null');if(o&&!o.px){px('track','Purchase',{value:o.total,currency:'INR'});o.px=1;sessionStorage.setItem('12f-last',JSON.stringify(o))}}catch(e){}}document.body.classList.toggle('home',r.v==='home');
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===r.v));
  document.getElementById('drw').classList.remove('on');
  const sk=r.v==='home'?SKEL.home:r.v==='product'?SKEL.product:['cart','checkout','done'].includes(r.v)?SKEL.list:SKEL.grid;
