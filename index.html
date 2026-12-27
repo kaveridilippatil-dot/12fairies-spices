@@ -315,6 +315,13 @@ const API='/api';/* secure payment runs through the site's own server functions;
 let rzpLoad=null;
 const loadRzp=()=>rzpLoad||(rzpLoad=new Promise((ok,no)=>{if(window.Razorpay)return ok();const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>ok();s.onerror=()=>{rzpLoad=null;no(new Error('load'))};document.head.appendChild(s)}));
 const WA='919510205584';
+/* Meta Pixel: put the Pixel ID here. While it is empty nothing loads. Sends only product, quantity and amount, never customer details. */
+const PIXEL_ID='1773563454152991';
+if(PIXEL_ID){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];n.disablePushState=true;
+ const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);
+ fbq('set','autoConfig',false,PIXEL_ID);fbq('init',PIXEL_ID);fbq('track','PageView')}
+const track=(ev,data,id)=>{try{if(window.fbq)fbq('track',ev,data,id?{eventID:id}:undefined)}catch(e){}};
+const cartData=value=>({content_type:'product',contents:items().map(k=>({id:k,quantity:cart[k]})),content_ids:items(),value,currency:'INR'});
 const I={
  cart:'M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75L7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z',
  leaf:'M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z',
@@ -366,7 +373,7 @@ const shipFee=(pickup)=>{if(pickup)return 0;const g=items().reduce((s,k)=>s+cart
 const grand=(pickup)=>total()+shipFee(pickup);
 const setCount=()=>{const n=items().reduce((s,k)=>s+cart[k],0),el=document.getElementById('count');el.textContent=n;n?el.removeAttribute('data-z'):el.setAttribute('data-z','')};
 const toast=(t,link)=>{const el=document.getElementById('toast');el.innerHTML=esc(t)+(link?` <a href="#cart">View cart</a>`:'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)};
-const addCart=(k,n=1)=>{const p=byId[k];if(!p||!p.price)return;cart[k]=(cart[k]||0)+n;saveCart();setCount();toast(`${p.name} added`,1)};
+const addCart=(k,n=1)=>{const p=byId[k];if(!p||!p.price)return;cart[k]=(cart[k]||0)+n;saveCart();setCount();toast(`${p.name} added`,1);track('AddToCart',{content_type:'product',content_ids:[k],content_name:p.name,contents:[{id:k,quantity:n}],value:p.price*n,currency:'INR'})};
 const q={};const qv=k=>q[k]||1;
 
 const popCard=p=>`<article class="pc"><a class="vis" href="#product-${p.id}" aria-label="${esc(p.name)}">${vis(p)}</a>${p.veg?ic('leaf','lf'):''}
@@ -485,6 +492,8 @@ ${L.map(([h,i,l])=>`<a href="#${h}" class="${v===h?'on':''}">${ic(i)}${l}</a>`).
 function route(){const r=parse();clearInterval(timer);document.body.classList.toggle('home',r.v==='home');
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===r.v));
  document.getElementById('drw').classList.remove('on');
+ if(r.v==='product'&&byId[r.id]&&byId[r.id].price)track('ViewContent',{content_type:'product',content_ids:[r.id],content_name:byId[r.id].name,value:byId[r.id].price,currency:'INR'});
+ if(r.v==='checkout'&&items().length)track('InitiateCheckout',cartData(total()));
  const sk=r.v==='home'?SKEL.home:r.v==='product'?SKEL.product:['cart','checkout','done'].includes(r.v)?SKEL.list:SKEL.grid;
  app.innerHTML=sk();window.scrollTo({top:0,behavior:'instant'});
  setTimeout(()=>{app.innerHTML=V[r.v](r.id);wire();const t=location.hash.slice(1);if(t==='all'||t==='deliv'){const el=document.getElementById(t);el&&el.scrollIntoView()}
@@ -520,7 +529,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='co')return;e.preventDef
  if(!ok){firstBad.focus();return}
  const d={name:val('name'),phone:val('phone'),email:val('email'),addr:val('addr'),city:val('city'),pin:val('pin'),state:val('state'),ship:f.querySelector('[name=ship]:checked').value};
  try{localStorage.setItem('12f-shop-addr',JSON.stringify(d))}catch(err){}
- if((f.querySelector('[name=pay]:checked')||{}).value==='COD'){const now=new Date(),id='12F-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();const pk=d.ship==='Pickup in Surat',fee=shipFee(pk);const o={id,d,total:total()+fee,cod:true,lines:items().map(k=>`${byId[k].name} ${byId[k].wt} × ${cart[k]} = ${rupee(cart[k]*byId[k].price)}`).concat([`Delivery = ${fee?rupee(fee):'Free (pickup)'}`])};try{sessionStorage.setItem('12f-last',JSON.stringify(o))}catch(err){}cart={};saveCart();setCount();location.hash='done';return}
+ if((f.querySelector('[name=pay]:checked')||{}).value==='COD'){const now=new Date(),id='12F-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();const pk=d.ship==='Pickup in Surat',fee=shipFee(pk);const o={id,d,total:total()+fee,cod:true,lines:items().map(k=>`${byId[k].name} ${byId[k].wt} × ${cart[k]} = ${rupee(cart[k]*byId[k].price)}`).concat([`Delivery = ${fee?rupee(fee):'Free (pickup)'}`])};try{sessionStorage.setItem('12f-last',JSON.stringify(o))}catch(err){}track('Purchase',cartData(o.total),o.id);cart={};saveCart();setCount();location.hash='done';return}
  const btn=f.querySelector('button[type=submit]'),old=btn.textContent;const pk=d.ship==='Pickup in Surat',fee=shipFee(pk);const lines=items().map(k=>`${byId[k].name} ${byId[k].wt} × ${cart[k]} = ${rupee(cart[k]*byId[k].price)}`).concat([`Delivery = ${fee?rupee(fee):'Free (pickup)'}`]);const payItems=items().map(k=>({id:k,qty:cart[k]}));
  const reset=()=>{btn.disabled=false;btn.textContent=old};btn.disabled=true;btn.textContent='Opening secure payment…';
  (async()=>{let ord;try{const r=await fetch(API+'/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:payItems,customer:{name:d.name,phone:d.phone,email:d.email,city:d.city,state:d.state,pin:d.pin,ship:d.ship}})});ord=await r.json();if(r.status===503){reset();toast('Online payment is starting soon. Please order on WhatsApp for now.');return}if(!r.ok||!ord.order_id)throw new Error('order')}catch(err){reset();toast('Online payment could not start. Please try again in a minute.');return}
@@ -528,7 +537,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='co')return;e.preventDef
  const rz=new Razorpay({key:ord.key_id,amount:ord.amount,currency:ord.currency,order_id:ord.order_id,name:'12 Fairies',description:'Order '+ord.receipt,prefill:{name:d.name,contact:d.phone.replace(/\D/g,'').slice(-10),email:d.email||''},notes:{receipt:ord.receipt},theme:{color:'#e65443'},
   modal:{ondismiss:()=>{reset();toast('Payment cancelled. Your cart is still saved.')}},
   handler:async resp=>{btn.textContent='Confirming payment…';let v;try{const r=await fetch(API+'/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature})});v=await r.json();if(!r.ok||!v.verified)throw new Error('verify')}catch(err){reset();toast('Payment not confirmed. If money was taken, send us this ID on WhatsApp: '+resp.razorpay_payment_id);return}
-   const o={id:ord.receipt,d,total:ord.amount/100,lines,payment:resp.razorpay_payment_id};try{sessionStorage.setItem('12f-last',JSON.stringify(o))}catch(err){}cart={};saveCart();setCount();location.hash='done'}});
+   const o={id:ord.receipt,d,total:ord.amount/100,lines,payment:resp.razorpay_payment_id};try{sessionStorage.setItem('12f-last',JSON.stringify(o))}catch(err){}track('Purchase',cartData(o.total),o.id);cart={};saveCart();setCount();location.hash='done'}});
  rz.on('payment.failed',ev=>{toast('Payment failed: '+((ev&&ev.error&&ev.error.description)||'please try again')+'. Your cart is still saved.')});rz.open()})()});
 document.addEventListener('change',e=>{if(e.target.name!=='ship')return;const pk=e.target.value==='Pickup in Surat';const a=document.getElementById('cdl'),b=document.getElementById('ctt'),c=document.getElementById('cbtn');if(a)a.innerHTML=dlv(pk);if(b)b.textContent=rupee(grand(pk));if(c)c.textContent='PLACE ORDER · '+rupee(grand(pk))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('drw').classList.remove('on')});
